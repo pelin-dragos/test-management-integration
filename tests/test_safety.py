@@ -27,6 +27,20 @@ from tmsync.report import Outcome, TestResult
         ("/home/ana/project/x.py", "ana"),
         ("-----BEGIN RSA PRIVATE KEY-----\nMIIE\n-----END RSA PRIVATE KEY-----", "MIIE"),
     ],
+    ids=[
+        "bearer",
+        "basic",
+        "assignment",
+        "json",
+        "atlassian",
+        "aws",
+        "jwt",
+        "url",
+        "email",
+        "windows-home",
+        "unix-home",
+        "private-key",
+    ],
 )
 def test_redacts(text: str, secret: str) -> None:
     assert secret not in redact(text)

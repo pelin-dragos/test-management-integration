@@ -1,7 +1,7 @@
 # test-management-integration
 
-Publishes CI test results to Kiwi TCMS and Jira. Work in progress: stage 4 (rules and failures) built. Not yet
-there: proof by planted defects, CI.
+Publishes CI test results to Kiwi TCMS and Jira. Work in progress: stage 5 (planted defects) built. Not yet there:
+CI.
 
 ## Traceability
 
@@ -38,6 +38,7 @@ Needs Docker and `uv`.
 ```
 uv run python scripts/kiwi_setup.py          # local Kiwi TCMS at https://localhost:8443
 uv run pytest                                # -m "not docker" for the tests that need no Docker
+uv run python scripts/prove_defects.py       # plants 18 defects, each must be caught
 docker compose down                          # add -v to delete the data
 ```
 
@@ -46,4 +47,5 @@ the certificate, which is issued by a throwaway local authority.
 
 Notes: [stage 1](docs/stage-1-spike.md), [stage 2](docs/stage-2-reading.md),
 [stage 3](docs/stage-3-publishing.md),
-[stage 4](docs/stage-4-rules.md).
+[stage 4](docs/stage-4-rules.md),
+[stage 5](docs/stage-5-defects.md).

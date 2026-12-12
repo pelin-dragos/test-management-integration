@@ -47,7 +47,7 @@ select = ["E", "F", "I", "B", "UP", "SIM", "PT", "RUF"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["src", "tests", "scripts", "sample"]
+files = ["src", "tests", "scripts", "sample", "defects"]
 
 [[tool.mypy.overrides]]
 module = ["tcms_api", "tcms_api.*", "tcms_junit_plugin"]

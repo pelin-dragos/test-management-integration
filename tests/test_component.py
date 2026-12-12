@@ -181,6 +181,21 @@ def test_a_secret_in_a_failure_reaches_neither_tool(
         assert secret not in everything
 
 
+def test_a_refused_sign_in_stops_before_anything_is_written(
+    kiwi: Any, virtual_jira: httpx.Client, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    refused = {"request": {"method": "GET", "urlPath": f"{API}/myself"},
+               "response": {"status": 401}, "priority": 1}  # fmt: skip
+    virtual_jira.post("/__admin/mappings", json=refused).raise_for_status()
+    product = f"component-{uuid.uuid4().hex[:8]}"
+    code = main(["publish", str(report(tmp_path / "r.xml")), "--product", product,
+                 "--version", "1", "--build", "1", "--open-bugs"])  # fmt: skip
+    assert code == 2
+    assert "refused" not in capsys.readouterr().out
+    assert sent(virtual_jira, "POST", ".*") == 0
+    assert kiwi.Product.filter({"name": product}) == []
+
+
 class StopsAtTheComment:
     """The real Kiwi, except that adding a comment fails: a run cut off half way."""
 
