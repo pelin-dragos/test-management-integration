@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="spike" tests="3" failures="1" skipped="1" timestamp="2026-01-01T10:00:00">
+    <testcase classname="shop.test_cart" name="test_add_item" time="0.1" />
+    <testcase classname="shop.test_cart" name="test_total" time="0.2">
+      <failure message="assert 9 == 10">assert 9 == 10</failure>
+    </testcase>
+    <testcase classname="shop.test_cart" name="test_coupon" time="0.0">
+      <skipped message="not built yet" />
+    </testcase>
+  </testsuite>
+</testsuites>

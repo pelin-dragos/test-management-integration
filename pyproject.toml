@@ -1,0 +1,40 @@
+[project]
+name = "test-management-integration"
+version = "0.1.0"
+description = "Publishing CI test results to Kiwi TCMS and Jira, with traceability and no duplicate bugs."
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "httpx>=0.29,<1",
+    "kiwitcms-junit-xml-plugin==15.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+    "trustme>=1.2.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+addopts = "-ra --strict-markers --strict-config"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PT", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["tests", "scripts"]
+
+[[tool.mypy.overrides]]
+module = ["tcms_api", "tcms_junit_plugin"]
+ignore_missing_imports = true

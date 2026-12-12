@@ -1,0 +1,45 @@
+# Local Kiwi TCMS for development and CI. Listens on this machine only.
+# The passwords are throwaway values for a local, disposable instance.
+name: tms
+
+services:
+  db:
+    image: mariadb:11.8@sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MARIADB_ROOT_PASSWORD: local-root-only
+      MARIADB_DATABASE: kiwi
+      MARIADB_USER: kiwi
+      MARIADB_PASSWORD: kiwi-local-only
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 40
+
+  web:
+    image: pub.kiwitcms.eu/kiwitcms/kiwitcms@sha256:c896dcb619055f57f7b1cb822eb8625f098bc6eba24117ca5eddf19e7ba3a788
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      KIWI_DB_HOST: db
+      KIWI_DB_PORT: 3306
+      KIWI_DB_NAME: kiwi
+      KIWI_DB_USER: kiwi
+      KIWI_DB_PASSWORD: kiwi-local-only
+      KIWI_SECRET_KEY: local-development-only
+    ports:
+      - "127.0.0.1:8443:8443"
+    volumes:
+      - uploads:/Kiwi/uploads
+      # Our own certificate: the one in the image is not valid for "localhost".
+      - ./.local/tls/server.crt:/Kiwi/ssl/localhost.crt:ro
+      - ./.local/tls/server.key:/Kiwi/ssl/localhost.key:ro
+    cap_drop:
+      - ALL
+
+volumes:
+  db_data:
+  uploads:
