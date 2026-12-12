@@ -1,0 +1,29 @@
+{
+  "status": 201,
+  "body": {
+    "body": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Seen again."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Build: record-2"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

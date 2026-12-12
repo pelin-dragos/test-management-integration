@@ -1,0 +1,32 @@
+{
+  "status": 200,
+  "body": {
+    "issues": [
+      {
+        "key": "TMS-2",
+        "fields": {
+          "summary": "The cart total includes every item"
+        }
+      },
+      {
+        "key": "TMS-3",
+        "fields": {
+          "summary": "A coupon lowers the amount by its percentage"
+        }
+      },
+      {
+        "key": "TMS-4",
+        "fields": {
+          "summary": "Stock is checked before an order"
+        }
+      },
+      {
+        "key": "TMS-5",
+        "fields": {
+          "summary": "Orders of 100 or more ship for free"
+        }
+      }
+    ],
+    "isLast": true
+  }
+}

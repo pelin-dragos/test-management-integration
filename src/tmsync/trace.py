@@ -43,16 +43,24 @@ def _row(*cells: str) -> str:
     return "| " + " | ".join(_cell(cell) for cell in cells) + " |"
 
 
-def render(results: list[TestResult], requirements: dict[str, str]) -> str:
-    """The traceability report, as Markdown."""
-    lines = ["| Requirement | Title | Status | Test | Result |", "|---|---|---|---|---|"]
+def render(
+    results: list[TestResult],
+    requirements: dict[str, str],
+    bugs: dict[str, str] | None = None,
+) -> str:
+    """The traceability report, as Markdown. `bugs` maps a test id to its bug key."""
+    bugs = bugs or {}
+    lines = [
+        "| Requirement | Title | Status | Test | Result | Bug |",
+        "|---|---|---|---|---|---|",
+    ]
     for key in sorted(requirements, key=_natural):
         tests = [result for result in results if key in result.requirements]
         head = (key, requirements[key], status(tests))
         if not tests:
-            lines.append(_row(*head, "-", "-"))
+            lines.append(_row(*head, "-", "-", "-"))
         for test in tests:
-            lines.append(_row(*head, test.test_id, test.outcome))
+            lines.append(_row(*head, test.test_id, test.outcome, bugs.get(test.test_id, "-")))
 
     untraced = [result for result in results if not result.requirements]
     if untraced:

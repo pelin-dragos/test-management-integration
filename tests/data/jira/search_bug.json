@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "body": {
+    "issues": [
+      {
+        "key": "TMS-8",
+        "fields": {
+          "summary": "Test failed: recording::test_sample_failure"
+        }
+      }
+    ],
+    "isLast": true
+  }
+}

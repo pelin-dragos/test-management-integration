@@ -1,0 +1,50 @@
+{
+  "status": 200,
+  "body": {
+    "key": "TMS-8",
+    "fields": {
+      "description": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Test: recording::test_sample_failure"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Result: failed"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Build: record-1"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Error: assert 1 == 2"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

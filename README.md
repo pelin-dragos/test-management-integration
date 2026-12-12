@@ -1,7 +1,7 @@
 # test-management-integration
 
-Publishes CI test results to Kiwi TCMS and Jira. Work in progress: stage 2 (reading results and tracing them to requirements) built.
-Nothing is published to Kiwi TCMS or Jira yet.
+Publishes CI test results to Kiwi TCMS and Jira. Work in progress: stage 3 (publishing) built. Not yet there: rules for
+when a bug may be opened, redaction of what is sent, retries (stage 4).
 
 ## Traceability
 
@@ -18,19 +18,29 @@ uv run tmsync trace reports/sample.xml --requirements sample/requirements.toml
 In pytest the requirement is a marker (`@pytest.mark.requirement("TMS-3")`, see
 `sample/conftest.py`); any tool that writes a JUnit property named `requirement` works.
 
+## Publishing
+
+```
+uv run --env-file .env tmsync publish reports/sample.xml --product sample-shop --version 1.0 --build 42 --dry-run
+uv run --env-file .env tmsync publish reports/sample.xml --product sample-shop --version 1.0 --build 42
+```
+
+Requirements are the stories of the Jira project. Results go to one Kiwi run per build; each
+failure has one open bug, linked to its requirement. Sending the same build again changes nothing.
+Settings are in `.env.example`.
+
 ## Run
 
 Needs Docker and `uv`.
 
 ```
 uv run python scripts/kiwi_setup.py          # local Kiwi TCMS at https://localhost:8443
-uv run python scripts/spike_kiwi_plugin.py   # what the official JUnit plugin does
-uv run --env-file .env python scripts/spike_jira.py   # needs .env, see .env.example
-uv run pytest
+uv run pytest                                # -m "not docker" for the tests that need no Docker
 docker compose down                          # add -v to delete the data
 ```
 
 Sign in to the local Kiwi with the values in `scripts/kiwi_local.py`. Your browser will warn about
 the certificate, which is issued by a throwaway local authority.
 
-Findings: [docs/stage-1-spike.md](docs/stage-1-spike.md).
+Notes: [stage 1](docs/stage-1-spike.md), [stage 2](docs/stage-2-reading.md),
+[stage 3](docs/stage-3-publishing.md).

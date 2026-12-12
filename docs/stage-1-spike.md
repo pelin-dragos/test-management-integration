@@ -33,7 +33,7 @@ creating one and comments only when a result changed.
 
 ## Jira
 
-`scripts/spike_jira.py` creates one bug, only if none carries its label, and measures how long
+`scripts/spike_jira.py` (replaced by `src/tmsync/jira.py` in stage 3) creates one bug, only if none carries its label, and measures how long
 search takes to see it. Tested against a fake transport, then run on a real Jira Cloud site in a
 company-managed Scrum project (`TMS`, which has the `Bug` type).
 
