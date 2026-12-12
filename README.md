@@ -7,6 +7,9 @@
 
 Publishes CI test results to Kiwi TCMS and Jira. Work in progress: stage 6 (CI) built.
 
+**Limitation:** Playwright writes a test that passed on retry as an ordinary pass in JUnit, so it
+is reported as `passed`, not `flaky`.
+
 ## Traceability
 
 A test names the requirement it covers, and `tmsync` turns a JUnit report into a table of
@@ -52,4 +55,5 @@ the certificate, which is issued by a throwaway local authority.
 Notes: [stage 1](docs/stage-1-spike.md), [stage 2](docs/stage-2-reading.md),
 [stage 3](docs/stage-3-publishing.md),
 [stage 4](docs/stage-4-rules.md),
-[stage 5](docs/stage-5-defects.md).
+[stage 5](docs/stage-5-defects.md),
+[stage 6](docs/stage-6-ci.md).
