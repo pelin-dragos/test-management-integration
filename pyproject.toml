@@ -21,10 +21,12 @@ module-name = "tmsync"
 
 [dependency-groups]
 dev = [
+    "allure-pytest>=2.16.2",
     "kiwitcms-junit-xml-plugin==15.0",
     "mypy>=2.4.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
     "pytest-rerunfailures>=16.7",
     "ruff>=0.17.7",
     "testcontainers>=4.15,<5",
@@ -52,3 +54,10 @@ files = ["src", "tests", "scripts", "sample", "defects"]
 [[tool.mypy.overrides]]
 module = ["tcms_api", "tcms_api.*", "tcms_junit_plugin"]
 ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["tmsync"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true

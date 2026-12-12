@@ -92,6 +92,8 @@ def virtual_jira(monkeypatch: pytest.MonkeyPatch) -> Iterator[httpx.Client]:
                 "KIWI_PASSWORD": ADMIN_PASSWORD,
                 "KIWI_CA_FILE": str(CA_FILE),
             }
+            # In CI this is "pull_request", which would refuse --open-bugs against the virtual Jira.
+            monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
             for name, value in settings.items():
                 monkeypatch.setenv(name, value)
             yield client
