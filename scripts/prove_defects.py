@@ -113,6 +113,7 @@ def main(argv: list[str]) -> int:
     print(f"{total} of {len(results)} planted defects caught")
 
     if args.report:
+        args.report.mkdir(parents=True, exist_ok=True)
         lines = [
             "# Planted defects",
             "",

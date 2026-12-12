@@ -1,7 +1,11 @@
 # test-management-integration
 
-Publishes CI test results to Kiwi TCMS and Jira. Work in progress: stage 5 (planted defects) built. Not yet there:
-CI.
+[![CI](https://github.com/pelin-dragos/test-management-integration/actions/workflows/ci.yml/badge.svg)](https://github.com/pelin-dragos/test-management-integration/actions/workflows/ci.yml)
+
+[Test report](https://pelin-dragos.github.io/test-management-integration/) ·
+[Traceability page](https://pelin-dragos.github.io/test-management-integration/traceability/)
+
+Publishes CI test results to Kiwi TCMS and Jira. Work in progress: stage 6 (CI) built.
 
 ## Traceability
 
