@@ -3,9 +3,13 @@
   "body": {
     "issues": [
       {
-        "key": "TMS-8",
+        "key": "TMS-9",
         "fields": {
-          "summary": "Test failed: recording::test_sample_failure"
+          "summary": "Test failed: recording::test_sample_failure",
+          "labels": [
+            "tmsync",
+            "tmsync-27e310f564636624"
+          ]
         }
       }
     ],

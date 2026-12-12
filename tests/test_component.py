@@ -19,7 +19,8 @@ from testcontainers.core.container import DockerContainer
 from testcontainers.core.wait_strategies import HttpWaitStrategy
 
 from tmsync.cli import main
-from tmsync.kiwi import connect
+from tmsync.kiwi import connect, publish
+from tmsync.report import Outcome, TestResult
 
 pytestmark = pytest.mark.docker
 
@@ -57,7 +58,9 @@ def stubs() -> list[dict[str, Any]]:
         stub("POST", search, answer("search_bug"), request=by_label,
              requiredScenarioState="filed", **bug),
         stub("POST", f"{API}/issue", answer("create_issue"), newScenarioState="filed", **bug),
-        stub("GET", f"{API}/issue/{key}", answer("issue")),
+        stub("GET", f"{API}/issue/{key}", answer("issue"),
+             request={"queryParameters": {"fields": {"equalTo": "description"}}}),
+        stub("PUT", f"{API}/issue/{key}", answer("remove_label")),
         stub("GET", f"{API}/issue/{key}/comment", answer("comments")),
         stub("POST", f"{API}/issue/{key}/comment", answer("add_comment")),
         stub("POST", f"{API}/issue/{key}/attachments", answer("attach")),
@@ -127,27 +130,82 @@ def test_publishing_twice_changes_nothing(
     product = f"component-{uuid.uuid4().hex[:8]}"
     failing = report(tmp_path / "failing.xml")
 
-    def publish(build: str, path: Path = failing) -> str:
+    def publish(build: str, path: Path = failing, *flags: str) -> str:
         code = main(["publish", str(path), "--product", product, "--version", "1",
-                     "--build", build])  # fmt: skip
+                     "--build", build, "--open-bugs", *flags])  # fmt: skip
         output = capsys.readouterr()
         assert code == 0, output.err
         return output.out
 
-    assert "Jira created: TMS-8" in publish("record-1")
+    assert "Jira created: TMS-9" in publish("record-1")
     once = in_kiwi(kiwi, product)
     assert once == {"cases": 1, "runs": 1, "executions": 1, "comments": 1}
 
-    assert "Jira unchanged: TMS-8" in publish("record-1")
+    assert "Jira unchanged: TMS-9" in publish("record-1")
     assert in_kiwi(kiwi, product) == once
     assert sent(virtual_jira, "POST", f"{API}/issue") == 1
-    assert sent(virtual_jira, "POST", f"{API}/issue/TMS-8/attachments") == 1
+    assert sent(virtual_jira, "POST", f"{API}/issue/TMS-9/attachments") == 1
     assert sent(virtual_jira, "POST", f"{API}/issueLink") == 1
-    assert sent(virtual_jira, "POST", f"{API}/issue/TMS-8/comment") == 0
+    assert sent(virtual_jira, "POST", f"{API}/issue/TMS-9/comment") == 0
 
-    assert "Jira commented: TMS-8" in publish("record-2")
+    assert "Jira commented: TMS-9" in publish("record-2")
     assert in_kiwi(kiwi, product) == {"cases": 1, "runs": 2, "executions": 2, "comments": 2}
 
     # A CI job run again for the same build, now passing: the result is corrected, not added.
     publish("record-2", report(tmp_path / "fixed.xml", failing=False))
     assert in_kiwi(kiwi, product) == {"cases": 1, "runs": 2, "executions": 2, "comments": 2}
+
+
+def test_a_secret_in_a_failure_reaches_neither_tool(
+    kiwi: Any, virtual_jira: httpx.Client, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    product = f"component-{uuid.uuid4().hex[:8]}"
+    path = tmp_path / "leaky.xml"
+    path.write_text(
+        '<testsuite><testcase classname="recording" name="test_sample_failure">'
+        '<failure message="login failed, password=hunter2secret">'
+        "Authorization: Bearer abcdef0123456789 sent by ana@example.test</failure>"
+        "</testcase></testsuite>",
+        encoding="utf-8",
+    )
+    code = main(["publish", str(path), "--product", product, "--version", "1", "--build", "1",
+                 "--open-bugs"])  # fmt: skip
+    assert code == 0
+    requests = virtual_jira.get("/__admin/requests").text
+    product_id = kiwi.Product.filter({"name": product})[0]["id"]
+    execution = kiwi.TestExecution.filter({"run__plan__product": product_id})[0]
+    everything = requests + str(kiwi.TestExecution.get_comments(execution["id"]))
+    everything += capsys.readouterr().out
+    assert "password=<redacted>" in everything
+    for secret in ("hunter2secret", "abcdef0123456789", "ana@example.test"):
+        assert secret not in everything
+
+
+class StopsAtTheComment:
+    """The real Kiwi, except that adding a comment fails: a run cut off half way."""
+
+    def __init__(self, rpc: Any) -> None:
+        self._rpc = rpc
+
+    def __getattr__(self, name: str) -> Any:
+        real = getattr(self._rpc, name)
+        if name != "TestExecution":
+            return real
+
+        class Execution:
+            filter, update, get_comments = real.filter, real.update, real.get_comments
+
+            def add_comment(self, *args: Any) -> None:
+                raise ConnectionError("cut off")
+
+        return Execution()
+
+
+def test_a_comment_lost_half_way_is_added_by_the_next_run(kiwi: Any) -> None:
+    product = f"component-{uuid.uuid4().hex[:8]}"
+    results = [TestResult("c::t", Outcome.FAILED, (), "assert 1 == 2")]
+    with pytest.raises(ConnectionError):
+        publish(StopsAtTheComment(kiwi), results, product, "1", "1")
+    publish(kiwi, results, product, "1", "1")
+    publish(kiwi, results, product, "1", "1")
+    assert in_kiwi(kiwi, product) == {"cases": 1, "runs": 1, "executions": 1, "comments": 1}

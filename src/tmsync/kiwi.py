@@ -127,12 +127,16 @@ def publish(
         status = statuses[STATUS_NAMES[result.outcome]]
         if execution["status"] == status:
             unchanged += 1
-            continue
-        rpc.TestExecution.update(execution["id"], {"status": status})
+        else:
+            rpc.TestExecution.update(execution["id"], {"status": status})
+            written += 1
         note = " ".join(result.message.split())[:500]
         if result.outcome is Outcome.FLAKY:
             note = "Flaky: passed only when it was run again."
+        # Looked up rather than tied to the status change, so that a run which stopped between
+        # the two is completed by the next one.
         if note:
-            rpc.TestExecution.add_comment(execution["id"], note)
-        written += 1
+            existing = rpc.TestExecution.get_comments(execution["id"])
+            if not any(item["comment"] == note for item in existing):
+                rpc.TestExecution.add_comment(execution["id"], note)
     return KiwiRecord(run_id, written, unchanged)

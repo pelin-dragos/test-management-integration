@@ -1,7 +1,7 @@
 {
   "status": 200,
   "body": {
-    "key": "TMS-8",
+    "key": "TMS-9",
     "fields": {
       "description": {
         "type": "doc",
@@ -39,7 +39,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Error: assert 1 == 2"
+                "text": "Error: recorded failure"
               }
             ]
           }

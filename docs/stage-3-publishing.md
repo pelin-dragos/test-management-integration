@@ -36,7 +36,7 @@ them the fingerprint.
 The component tests serve them from WireMock and use the real Kiwi. They show that the publisher
 works with answers of this shape, not that Jira still answers so: record again to check.
 
-## Left for stage 4
+## Left for stage 4 (done: see [stage 4](stage-4-rules.md))
 
 - Bugs are opened from any branch; there is no mass-failure limit.
 - Failure text goes to Kiwi and Jira unredacted. So far it has only been invented data.

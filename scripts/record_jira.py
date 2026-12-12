@@ -21,6 +21,7 @@ TARGET = Path(__file__).resolve().parent.parent / "tests" / "data" / "jira"
 KEPT = {
     "key", "fields", "summary", "issues", "isLast", "comments", "body", "description",
     "type", "version", "content", "text", "startAt", "maxResults", "total",
+    "labels", "attachment", "filename", "issuelinks", "inwardIssue", "outwardIssue",
 }  # fmt: skip
 
 
@@ -53,6 +54,8 @@ def main() -> None:
             else "attach" if path.endswith("/attachments")
             else "link" if path.endswith("/issueLink")
             else "create_issue" if response.request.method == "POST"
+            else "remove_label" if response.request.method == "PUT"
+            else "parts" if "attachment" in str(response.request.url.query)
             else "issue"
         )  # fmt: skip
         body = clean(response.json()) if response.content else None
@@ -61,7 +64,7 @@ def main() -> None:
             recorded[name] = {"status": response.status_code, "body": body}
 
     failure = TestResult(
-        "recording::test_sample_failure", Outcome.FAILED, ("TMS-2",), "assert 1 == 2", "trace"
+        "recording::test_sample_failure", Outcome.FAILED, ("TMS-2",), "recorded failure", "trace"
     )
     auth = (os.environ["JIRA_EMAIL"], os.environ["JIRA_TOKEN"])
     with httpx.Client(
@@ -71,8 +74,9 @@ def main() -> None:
         jira.check_sign_in()
         requirements = jira.requirements()
         for build in ("record-1", "record-2"):
-            for action in report_failures(jira, [failure], requirements, build):
+            for action in report_failures(jira, [failure], requirements, build, open_bugs=True):
                 print(f"{action.action}: {action.key}")
+        jira.parts(action.key)
 
     TARGET.mkdir(parents=True, exist_ok=True)
     for name, answer in recorded.items():

@@ -1,7 +1,7 @@
 # test-management-integration
 
-Publishes CI test results to Kiwi TCMS and Jira. Work in progress: stage 3 (publishing) built. Not yet there: rules for
-when a bug may be opened, redaction of what is sent, retries (stage 4).
+Publishes CI test results to Kiwi TCMS and Jira. Work in progress: stage 4 (rules and failures) built. Not yet
+there: proof by planted defects, CI.
 
 ## Traceability
 
@@ -22,11 +22,13 @@ In pytest the requirement is a marker (`@pytest.mark.requirement("TMS-3")`, see
 
 ```
 uv run --env-file .env tmsync publish reports/sample.xml --product sample-shop --version 1.0 --build 42 --dry-run
-uv run --env-file .env tmsync publish reports/sample.xml --product sample-shop --version 1.0 --build 42
+uv run --env-file .env tmsync publish reports/sample.xml --product sample-shop --version 1.0 --build 42 --open-bugs
 ```
 
 Requirements are the stories of the Jira project. Results go to one Kiwi run per build; each
 failure has one open bug, linked to its requirement. Sending the same build again changes nothing.
+Bugs are written only with `--open-bugs`, which is for main and nightly runs; see
+[the rules](docs/stage-4-rules.md). Text is redacted before it is sent.
 Settings are in `.env.example`.
 
 ## Run
@@ -43,4 +45,5 @@ Sign in to the local Kiwi with the values in `scripts/kiwi_local.py`. Your brows
 the certificate, which is issued by a throwaway local authority.
 
 Notes: [stage 1](docs/stage-1-spike.md), [stage 2](docs/stage-2-reading.md),
-[stage 3](docs/stage-3-publishing.md).
+[stage 3](docs/stage-3-publishing.md),
+[stage 4](docs/stage-4-rules.md).
