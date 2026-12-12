@@ -23,7 +23,6 @@ a flaky one as two passes. A reader that trusted each entry would report flaky t
 
 A report with no tests is refused: it usually means the tests never ran.
 
-## Not checked
+## Playwright
 
-How Playwright writes retried tests into JUnit, and how it writes the `requirement` annotation.
-Both are checked on a real report before stage 6.
+Checked in [stage 6](stage-6-ci.md): the annotation arrives, but flaky tests look like passes.
