@@ -12,6 +12,7 @@ Measured on 2026-12-12. Local: Windows 11, Docker 29.9.3. CI: GitHub `ubuntu-lat
 | Coverage of `tmsync` | 97% (gate 90%) |
 | Planted defects caught | 18 of 18 |
 | Kiwi fresh setup, images already pulled | 73 s |
+| Clean clone to all tests passed, images already pulled | 119 s |
 | CI: lint and types | 13 s |
 | CI: tests, per Python version | about 2 min |
 | CI: planted defects | 3 min |
