@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traceability: requirement, test, result</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #888; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+caption { text-align: left; margin-bottom: .5rem; }
+code { overflow-wrap: anywhere; }
+@media (prefers-color-scheme: dark) { body { background: #111; color: #eee; } a { color: #9cf; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Traceability</h1>
+<p>From the sample suite, with two faults switched on on purpose. All data is invented.
+<a href="../">Test report</a></p>
+<table>
+<caption>Which requirement is covered, by which test, with what result</caption>
+<thead><tr><th scope="col">Requirement</th><th scope="col">Title</th>
+<th scope="col">Status</th><th scope="col">Tests</th></tr></thead>
+<tbody>
+<tr><th scope="row">TMS-2</th><td>The cart total includes every item</td><td>passed</td><td><code>sample.tests.test_shop::test_total_adds_every_item</code>: passed<br><code>sample.tests.test_shop::test_total_of_an_empty_cart_is_zero</code>: passed</td></tr>
+<tr><th scope="row">TMS-3</th><td>A coupon lowers the amount by its percentage</td><td>failed</td><td><code>sample.tests.test_shop::test_coupon_lowers_the_amount</code>: failed<br><code>sample.tests.test_shop::test_coupon_above_100_percent_is_refused</code>: passed</td></tr>
+<tr><th scope="row">TMS-4</th><td>Stock is checked before an order</td><td>flaky</td><td><code>sample.tests.test_shop::test_stock_service_answers</code>: flaky<br><code>sample.tests.test_shop::test_stock_is_reserved_at_checkout</code>: skipped</td></tr>
+<tr><th scope="row">TMS-5</th><td>Orders of 100 or more ship for free</td><td>no test</td><td>-</td></tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>
