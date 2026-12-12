@@ -6,14 +6,25 @@ readme = "README.md"
 requires-python = ">=3.12,<3.15"
 dependencies = [
     "httpx>=0.29,<1",
-    "kiwitcms-junit-xml-plugin==15.0",
 ]
+
+[project.scripts]
+tmsync = "tmsync.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "tmsync"
 
 [dependency-groups]
 dev = [
+    "kiwitcms-junit-xml-plugin==15.0",
     "mypy>=2.4.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
+    "pytest-rerunfailures>=16.7",
     "ruff>=0.17.7",
     "trustme>=1.2.1",
 ]
@@ -33,7 +44,7 @@ select = ["E", "F", "I", "B", "UP", "SIM", "PT", "RUF"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["tests", "scripts"]
+files = ["src", "tests", "scripts", "sample"]
 
 [[tool.mypy.overrides]]
 module = ["tcms_api", "tcms_junit_plugin"]

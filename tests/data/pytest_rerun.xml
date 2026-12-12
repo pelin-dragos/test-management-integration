@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites name="pytest tests">
+<testsuite name="pytest" errors="0" failures="2" skipped="1" tests="7" time="0.222" timestamp="2026-12-12T13:29:41.570035+02:00" hostname="runner">
+<testcase classname="sample.tests.test_shop" name="test_total_adds_every_item" time="0.001">
+<properties>
+<property name="requirement" value="TMS-2" />
+</properties>
+</testcase>
+<testcase classname="sample.tests.test_shop" name="test_total_adds_every_item" time="0.000">
+<properties>
+<property name="requirement" value="TMS-2" />
+</properties>
+<failure message="assert 10 == 15&#10; +  where 10 = total([5, 7, 3])">@pytest.mark.requirement("TMS-2")
+    def test_total_adds_every_item() -&gt; None:
+&gt;       assert total([5, 7, 3]) == 15
+E       assert 10 == 15
+E        +  where 10 = total([5, 7, 3])
+
+sample\tests\test_shop.py:9: AssertionError</failure>
+</testcase>
+<testcase classname="sample.tests.test_shop" name="test_total_of_an_empty_cart_is_zero" time="0.000">
+<properties>
+<property name="requirement" value="TMS-2" />
+</properties>
+</testcase>
+<testcase classname="sample.tests.test_shop" name="test_coupon_lowers_the_amount" time="0.000">
+<properties>
+<property name="requirement" value="TMS-3" />
+</properties>
+</testcase>
+<testcase classname="sample.tests.test_shop" name="test_coupon_lowers_the_amount" time="0.000">
+<properties>
+<property name="requirement" value="TMS-3" />
+</properties>
+<failure message="assert 200 == 180&#10; +  where 200 = apply_coupon(200, 10)">@pytest.mark.requirement("TMS-3")
+    def test_coupon_lowers_the_amount() -&gt; None:
+&gt;       assert apply_coupon(200, 10) == 180
+E       assert 200 == 180
+E        +  where 200 = apply_coupon(200, 10)
+
+sample\tests\test_shop.py:19: AssertionError</failure>
+</testcase>
+<testcase classname="sample.tests.test_shop" name="test_coupon_above_100_percent_is_refused" time="0.000">
+<properties>
+<property name="requirement" value="TMS-3" />
+</properties>
+</testcase>
+<testcase classname="sample.tests.test_shop" name="test_stock_service_answers" time="0.013">
+<properties>
+<property name="requirement" value="TMS-4" />
+</properties>
+</testcase>
+<testcase classname="sample.tests.test_shop" name="test_stock_service_answers" time="0.000">
+<properties>
+<property name="requirement" value="TMS-4" />
+</properties>
+</testcase>
+<testcase classname="sample.tests.test_shop" name="test_stock_is_reserved_at_checkout" time="0.000">
+<properties>
+<property name="requirement" value="TMS-4" />
+</properties>
+<skipped type="pytest.skip" message="reservations are not built yet">sample\tests\test_shop.py:34: reservations are not built yet</skipped>
+</testcase>
+<testcase classname="sample.tests.test_shop" name="test_amounts_stay_whole_numbers" time="0.000" />
+</testsuite>
+</testsuites>

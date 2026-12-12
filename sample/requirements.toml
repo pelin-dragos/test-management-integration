@@ -1,0 +1,6 @@
+# The sample's requirements. In stage 3 they become stories in Jira and are read from there.
+[requirements]
+TMS-2 = "The cart total includes every item"
+TMS-3 = "A coupon lowers the amount by its percentage"
+TMS-4 = "Stock is checked before an order"
+TMS-5 = "Orders of 100 or more ship for free"
